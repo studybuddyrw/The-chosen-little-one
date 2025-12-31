@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chosen Little Ones | Luxury Children's Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e6c9a8; /* Luxury champagne gold */
+            --secondary-color: #8a6d46; /* Deep gold */
+            --accent-color: #a87c5c; /* Warm brown */
+            --light-color: #f9f5f0; /* Cream */
+            --dark-color: #3a2c1c; /* Deep brown */
+            --text-color: #333;
+            --light-text: #777;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* Logo styling - text version */
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .logo-main {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-color);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        
+        .logo-subtitle {
+            font-size: 14px;
+            font-weight: 300;
+            color: var(--secondary-color);
+            letter-spacing: 4px;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+        
+        .logo-tagline {
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--light-text);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            border-top: 1px solid var(--primary-color);
+            padding-top: 4px;
+        }
+        
+        /* Logo image version */
+        .logo-image-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-image {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .search-bar {
+            position: relative;
+        }
+        
+        .search-bar input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            width: 200px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            width: 220px;
+        }
+        
+        .search-bar button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-menu-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--dark-color);
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            width: 180px;
+            display: none;
+            z-index: 10;
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            border-bottom: 1px solid #f0f0f0;
+            transition: var(--transition);
+        }
+        
+        .dropdown-menu a:hover {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--light-text);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 32px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 2px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #ddd;
+            background: var(--white);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 250px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light-text);
+            position: relative;
+        }
+        
+        .product-image i {
+            font-size: 60px;
+        }
+        
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .product-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .product-action-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-color);
+        }
+        
+        .product-action-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .product-category {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .product-size, .product-brand {
+            color: var(--light-text);
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--secondary-color);
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .view-details-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* Product Details Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .product-modal {
+            background: var(--white);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--white);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: var(--shadow);
+        }
+        
+        .modal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .modal-image {
+            height: 400px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-image i {
+            font-size: 80px;
+            color: var(--light-text);
+        }
+        
+        .modal-info h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .modal-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        .modal-price {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .modal-description {
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .modal-details {
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            margin-bottom: 10px;
+            display: flex;
+        }
+        
+        .detail-label {
+            width: 150px;
+            font-weight: 500;
+        }
+        
+        .accessories {
+            margin-bottom: 20px;
+        }
+        
+        .accessory-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .accessory-select {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .add-to-cart-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: var(--dark-color);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--light-color);
+            padding: 60px 0;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 30px auto 0;
+            display: flex;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-right: none;
+            border-radius: 5px 0 0 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .newsletter-form button {
+            background: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .newsletter-form button:hover {
+            background: var(--dark-color);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+        
+        /* Logo in Footer */
+        .footer-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo .logo-text {
+            color: var(--primary-color);
+        }
+        
+        .footer-logo .logo-main {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-logo .logo-subtitle {
+            font-size: 12px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .footer-logo .logo-tagline {
+            font-size: 9px;
+            color: rgba(255,255,255,0.6);
+            border-top-color: rgba(255,255,255,0.2);
+        }
+        
+        /* Logo image in footer */
+        .footer-logo-image {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            margin: 0 auto 10px;
+            display: block;
+        }
+        
+        /* Image Upload Instructions */
+        .logo-instructions {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 3px solid var(--secondary-color);
+            display: none; /* Hidden by default */
+        }
+        
+        .logo-instructions h4 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .logo-instructions p {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                margin: 15px 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .modal-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-right: 1px solid #ddd;
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 5px;
+                padding: 12px;
+            }
+            
+            .logo-image {
+                height: 50px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 6px 15px;
+                font-size: 14px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .search-bar input {
+                width: 180px;
+            }
+            
+            .search-bar input:focus {
+                width: 200px;
+            }
+            
+            .logo-main {
+                font-size: 20px;
+            }
+            
+            .logo-subtitle {
+                font-size: 12px;
+                letter-spacing: 3px;
+            }
+            
+            .logo-tagline {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+            
+            .logo-image {
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <!-- Text Logo Version (Default) -->
+                <div class="logo-text" id="textLogo">
+                    <div class="logo-main">THE CHOSEN</div>
+                    <div class="logo-subtitle">LITTLE ONES</div>
+                    <div class="logo-tagline">BOUTIQUE</div>
+                </div>
+                
+                <!-- Image Logo Version (Hidden by default) -->
+                <div class="logo-image-container" id="imageLogo" style="display: none;">
+                    <img src="your-logo-image.png" alt="The Chosen Little Ones Boutique Logo" class="logo-image">
+                </div>
+                
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Collections</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search here...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="user-menu">
+                        <button class="user-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#"><i class="fas fa-user"></i> Login</a>
+                            <a href="#"><i class="fas fa-shopping-bag"></i> Cart (0)</a>
+                            <a href="#"><i class="fas fa-download"></i> Download App</a>
+                            <a href="#"><i class="fas fa-flag"></i> Report Issue</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Curated Luxury for Little Ones</h1>
+            <p>Discover premium clothing and accessories for children aged 3-15 years. Handpicked collections that blend comfort, style, and elegance for your chosen little ones.</p>
+            <a href="#products" class="cta-button">Explore Collections</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Our Collections</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="boys">Boys (3-15)</button>
+                <button class="filter-btn" data-filter="girls">Girls (3-15)</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Parents Say</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The quality is exceptional! My daughter loves her new dress and it has survived multiple washes without fading."</p>
+                    <p class="testimonial-author">- Alice K., Kigali</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Finally found a boutique that offers stylish clothes for teenagers that are still age-appropriate. The fabric is top-notch!"</p>
+                    <p class="testimonial-author">- David M., Gisenyi</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The accessories selection is amazing. We bought the matching necklace and hairpin set - absolutely beautiful!"</p>
+                    <p class="testimonial-author">- Sarah T., Musanze</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="section-title">Stay Updated</h2>
+            <p>Subscribe to our newsletter for exclusive offers, new arrivals, and styling tips.</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <!-- Footer Logo (Image version) -->
+            <div class="footer-logo">
+                <div class="logo-text">
+                    <div class="logo-main">THE CHOSEN</div>
+                    <div class="logo-subtitle">LITTLE ONES</div>
+                    <div class="logo-tagline">BOUTIQUE</div>
+                </div>
+            </div>
+            
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Luxury children's boutique specializing in premium clothing and accessories for ages 3-15. Based in Rwanda, delivering worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-user"></i> Gisele Munezero</p>
+                    <p><i class="fas fa-phone"></i> +250 788860094</p>
+                    <p><i class="fas fa-comment"></i> WhatsApp: +250 788860094</p>
+                    <p><i class="fas fa-envelope"></i> info@chosenlittleones.com</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Delivery & Payment</h3>
+                    <p>We deliver worldwide via air freight and shipping services. Contact us for delivery estimates to your location.</p>
+                    <p>Payment methods: Bank transfer, Mobile Money (Momo Pay), and cash on delivery in select areas.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 The Chosen Little Ones Boutique. All rights reserved. | Luxury Children's Fashion</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="product-modal">
+            <button class="close-modal"><i class="fas fa-times"></i></button>
+            <div class="modal-content">
+                <div class="modal-image">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title">Product Title</h2>
+                    <div class="modal-rating" id="modal-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <div class="modal-price" id="modal-price">$49.99</div>
+                    
+                    <div class="modal-description" id="modal-description">
+                        Premium quality clothing designed for comfort and style. Perfect for special occasions or everyday wear.
+                    </div>
+                    
+                    <div class="modal-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Category:</div>
+                            <div id="modal-category">Girls Dress</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Size:</div>
+                            <div id="modal-size">Medium (110-120 cm)</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Brand:</div>
+                            <div id="modal-brand">Little Luxe</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Manufactured:</div>
+                            <div id="modal-date">June 2023</div>
+                        </div>
+                    </div>
+                    
+                    <div class="accessories">
+                        <h4>Available Accessories</h4>
+                        <div class="accessory-item">
+                            <div class="accessory-select">
+                                <input type="checkbox" id="necklace" name="necklace">
+                                <label for="necklace">Matching Necklace - $12.99</label>
+                            </div>
+                        </div>
+                        <div class="accessory-item">
+                            <div class="accessory-select">
+                                <input type="checkbox" id="hairpin" name="hairpin">
+                                <label for="hairpin">Pearl Hairpin Set - $8.99</label>
+                            </div>
+                        </div>
+                        <div class="accessory-item">
+                            <div class="accessory-select">
+                                <input type="checkbox" id="bracelet" name="bracelet">
+                                <label for="bracelet">Bracelet - $6.99</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="add-to-cart-btn">Add to Cart - <span id="total-price">$49.99</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logo Upload Instructions -->
+    <div class="container logo-instructions" id="logoInstructions">
+        <h4>How to Add Your Logo Image:</h4>
+        <p>1. Save your logo image file (1155640c-a33a-402b-874b-010e8342493f.png) in the same folder as this HTML file</p>
+        <p>2. Replace "your-logo-image.png" with "1155640c-a33a-402b-874b-010e8342493f.png" in the code below:</p>
+        <p><code>&lt;img src="1155640c-a33a-402b-874b-010e8342493f.png" alt="The Chosen Little Ones Boutique Logo" class="logo-image"&gt;</code></p>
+        <p>3. Uncomment the image logo section and comment out the text logo section in the header</p>
+        <button onclick="useImageLogo()">Use Image Logo Now</button>
+        <button onclick="hideInstructions()">Hide Instructions</button>
+    </div>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                title: "Elegant Floral Dress",
+                category: "girls",
+                size: "Medium (110-120 cm)",
+                brand: "Little Luxe",
+                manufactured: "June 2023",
+                price: 49.99,
+                rating: 4.5,
+                description: "Beautiful floral dress made with premium cotton blend. Perfect for special occasions and photo shoots."
+            },
+            {
+                id: 2,
+                title: "Classic Denim Jacket",
+                category: "boys",
+                size: "Large (130-140 cm)",
+                brand: "Urban Kids",
+                manufactured: "May 2023",
+                price: 39.99,
+                rating: 4.7,
+                description: "Durable denim jacket with comfortable lining. Stylish and practical for everyday wear."
+            },
+            {
+                id: 3,
+                title: "Summer Playset",
+                category: "girls",
+                size: "Small (100-110 cm)",
+                brand: "Sunny Days",
+                manufactured: "July 2023",
+                price: 34.99,
+                rating: 4.3,
+                description: "Lightweight two-piece set perfect for warm weather. Includes matching shorts and top."
+            },
+            {
+                id: 4,
+                title: "Formal Suit Set",
+                category: "boys",
+                size: "Medium (120-130 cm)",
+                brand: "Junior Elegance",
+                manufactured: "April 2023",
+                price: 59.99,
+                rating: 4.8,
+                description: "Elegant suit set for formal occasions. Includes jacket, trousers, and a bow tie."
+            },
+            {
+                id: 5,
+                title: "Sparkly Tutu Skirt",
+                category: "girls",
+                size: "Small (95-105 cm)",
+                brand: "Dance Magic",
+                manufactured: "August 2023",
+                price: 24.99,
+                rating: 4.6,
+                description: "Sparkly tutu skirt for little dancers. Soft tulle material with comfortable waistband."
+            },
+            {
+                id: 6,
+                title: "Sports Track Suit",
+                category: "boys",
+                size: "Large (135-145 cm)",
+                brand: "Active Kids",
+                manufactured: "March 2023",
+                price: 44.99,
+                rating: 4.4,
+                description: "Comfortable track suit for active children. Breathable fabric with moisture-wicking technology."
+            },
+            {
+                id: 7,
+                title: "Pearl Necklace Set",
+                category: "accessories",
+                size: "One Size",
+                brand: "Little Luxe",
+                manufactured: "July 2023",
+                price: 12.99,
+                rating: 4.9,
+                description: "Elegant pearl necklace and bracelet set for special occasions. Hypoallergenic materials."
+            },
+            {
+                id: 8,
+                title: "Designer Hair Clips",
+                category: "accessories",
+                size: "One Size",
+                brand: "Sunny Days",
+                manufactured: "June 2023",
+                price: 8.99,
+                rating: 4.5,
+                description: "Set of 3 designer hair clips with secure grip. Perfect for keeping hair in place stylishly."
+            }
+        ];
+
+        // DOM Elements
+        const productsGrid = document.querySelector('.products-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productModal = document.getElementById('productModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const searchInput = document.querySelector('.search-bar input');
+        const userMenuBtn = document.querySelector('.user-menu-btn');
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        const textLogo = document.getElementById('textLogo');
+        const imageLogo = document.getElementById('imageLogo');
+        const logoInstructions = document.getElementById('logoInstructions');
+
+        // Show logo instructions on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show instructions on page load
+            logoInstructions.style.display = 'block';
+            
+            renderProducts();
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Function to switch to image logo
+        function useImageLogo() {
+            // Hide text logo
+            textLogo.style.display = 'none';
+            
+            // Show image logo
+            imageLogo.style.display = 'flex';
+            
+            // Hide instructions
+            hideInstructions();
+            
+            // Show confirmation
+            alert("Image logo activated! Make sure your logo file (1155640c-a33a-402b-874b-010e8342493f.png) is in the same folder as this HTML file.");
+        }
+
+        // Function to hide instructions
+        function hideInstructions() {
+            logoInstructions.style.display = 'none';
+        }
+
+        // Render Products
+        function renderProducts(filter = 'all') {
+            productsGrid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(product => product.category === filter);
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.dataset.category = product.category;
+                
+                // Create stars for rating
+                let stars = '';
+                const fullStars = Math.floor(product.rating);
+                const hasHalfStar = product.rating % 1 !== 0;
+                
+                for (let i = 0; i < fullStars; i++) {
+                    stars += '<i class="fas fa-star"></i>';
+                }
+                
+                if (hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                const remainingStars = 5 - Math.ceil(product.rating);
+                for (let i = 0; i < remainingStars; i++) {
+                    stars += '<i class="far fa-star"></i>';
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        <i class="fas fa-tshirt"></i>
+                        <span class="product-tag">${product.category === 'boys' ? 'BOYS' : product.category === 'girls' ? 'GIRLS' : 'ACCESSORY'}</span>
+                        <div class="product-actions">
+                            <button class="product-action-btn like-btn"><i class="far fa-heart"></i></button>
+                            <button class="product-action-btn share-btn"><i class="fas fa-share-alt"></i></button>
+                            <button class="product-action-btn save-btn"><i class="far fa-bookmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <span class="product-category">${product.category === 'boys' ? 'Boys 3-15 years' : product.category === 'girls' ? 'Girls 3-15 years' : 'Accessories'}</span>
+                        <div class="product-meta">
+                            <span class="product-size">${product.size}</span>
+                            <span class="product-brand">${product.brand}</span>
+                        </div>
+                        <div class="product-rating">
+                            ${stars} <span>(${product.rating})</span>
+                        </div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <button class="view-details-btn" data-id="${product.id}">View Details</button>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+            
+            // Add event listeners to the new buttons
+            document.querySelectorAll('.view-details-btn').forEach(btn => {
+                btn.addEventListener('click', openProductModal);
+            });
+            
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.innerHTML = this.innerHTML.includes('far') 
+                        ? '<i class="fas fa-heart"></i>' 
+                        : '<i class="far fa-heart"></i>';
+                });
+            });
+            
+            document.querySelectorAll('.save-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.innerHTML = this.innerHTML.includes('far') 
+                        ? '<i class="fas fa-bookmark"></i>' 
+                        : '<i class="far fa-bookmark"></i>';
+                });
+            });
+        }
+
+        // Filter Products
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                // Filter products
+                renderProducts(this.dataset.filter);
+            });
+        });
+
+        // Open Product Modal
+        function openProductModal(e) {
+            const productId = parseInt(e.target.dataset.id);
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                // Update modal content
+                document.getElementById('modal-title').textContent = product.title;
+                document.getElementById('modal-price').textContent = `$${product.price.toFixed(2)}`;
+                document.getElementById('modal-description').textContent = product.description;
+                document.getElementById('modal-category').textContent = 
+                    product.category === 'boys' ? 'Boys Clothing' : 
+                    product.category === 'girls' ? 'Girls Clothing' : 'Accessory';
+                document.getElementById('modal-size').textContent = product.size;
+                document.getElementById('modal-brand').textContent = product.brand;
+                document.getElementById('modal-date').textContent = product.manufactured;
+                
+                // Update stars for rating
+                const modalRating = document.getElementById('modal-rating');
+                let stars = '';
+                const fullStars = Math.floor(product.rating);
+                const hasHalfStar = product.rating % 1 !== 0;
+                
+                for (let i = 0; i < fullStars; i++) {
+                    stars += '<i class="fas fa-star"></i>';
+                }
+                
+                if (hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                const remainingStars = 5 - Math.ceil(product.rating);
+                for (let i = 0; i < remainingStars; i++) {
+                    stars += '<i class="far fa-star"></i>';
+                }
+                
+                stars += `<span>(${product.rating})</span>`;
+                modalRating.innerHTML = stars;
+                
+                // Set initial total price
+                document.getElementById('total-price').textContent = `$${product.price.toFixed(2)}`;
+                
+                // Show modal
+                productModal.classList.add('active');
+            }
+        }
+
+        // Close Modal
+        closeModalBtn.addEventListener('click', () => {
+            productModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) {
+                productModal.classList.remove('active');
+            }
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const allProductCards = document.querySelectorAll('.product-card');
+            
+            allProductCards.forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                const category = card.querySelector('.product-category').textContent.toLowerCase();
+                const brand = card.querySelector('.product-brand').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || category.includes(searchTerm) || brand.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // User menu dropdown
+        userMenuBtn.addEventListener('click', () => {
+            dropdownMenu.classList.toggle('show');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!userMenuBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+
+        // Update total price when accessories are selected
+        const accessoryCheckboxes = document.querySelectorAll('.accessory-item input[type="checkbox"]');
+        accessoryCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateTotalPrice);
+        });
+
+        function updateTotalPrice() {
+            let total = parseFloat(document.getElementById('modal-price').textContent.replace('$', ''));
+            
+            accessoryCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    const priceText = checkbox.nextElementSibling.textContent;
+                    const price = parseFloat(priceText.match(/\$([0-9.]+)/)[1]);
+                    total += price;
+                }
+            });
+            
+            document.getElementById('total-price').textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        newsletterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our updates soon.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
